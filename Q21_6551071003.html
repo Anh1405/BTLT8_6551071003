@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Work To-Dos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-itemscenter;
+            height: 100vh;
+            margin: 0;
+            background-color: #e0f7fa;
+        }
+        .container {
+            background-color: #26a69a;
+            padding: 20px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            width: 300px;
+        }
+        h1 {
+            margin: 0 0 10px;
+        }
+        .instructions {
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        input[type="text"] {
+            padding: 5px;
+            width: 70%;
+            border: none;
+            border-radius: 5px 0 0 5px;
+        }
+        button {
+            padding: 5px 10px;
+            background-color: #4dd0e1;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #26c6da;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background-color: #b2dfdb;
+            margin: 5px 0;
+            padding: 5px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            color: #004d40;
+        }
+        li.completed {
+            background-color: #76ff03;
+            text-decoration: line-through;
+        }
+        li span {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>WORK TO-DOS</h1>
+        <div class="instructions">
+            Enter text into the input field to add items to your list.<br>
+            Click the item to mark it as complete.<br>
+            Click the "X" to remove the item from your list.
+        </div>
+        <input type="text" id="taskInput" placeholder="New item...">
+        <button onclick="addTask()">+</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let taskText = input.value.trim();
+            if (taskText !== "") {
+                let li = document.createElement("li");
+                li.textContent = taskText;
+
+                let removeSpan = document.createElement("span");
+                removeSpan.textContent = " X";
+                removeSpan.onclick = function() {
+                    li.remove();
+                };
+
+                li.onclick = function() {
+                    li.classList.toggle("completed");
+                };
+
+                li.appendChild(removeSpan);
+                document.getElementById("taskList").appendChild(li);
+                input.value = "";
+            }
+        }
+
+        document.getElementById("taskInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                addTask();
+            }
+        });
+    </script>
+</body>
+</html>
